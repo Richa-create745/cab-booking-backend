@@ -2,8 +2,8 @@
 
 A production-deployed **Spring Boot 3.3.5** & **Java 25** backend powering the **Book Easy** cab booking platform. Features stateless **JWT authentication**, role-based access control (**Rider** & **Driver**), server-side distance & fare estimation, 4-digit trip boarding OTPs, **DNS MX email validation**, and **real-time Gmail OTP password recovery**.
 
-> **Live Frontend:** [Visit Book Easy Live](https://your-exact-vercel-link.vercel.app)  
-> **Live API Base URL:** https://cab-booking-backend-wtlz.onrender.com  
+> **Live Frontend:** [Visit Book Easy Live](https://cab-booking-frontend-two.vercel.app/)  
+> **Live API Base URL:** [Visit Live API ](https://cab-booking-backend-wtlz.onrender.com)  
 > **Frontend Repository:** [cab-booking-frontend](https://github.com/Richa-create745/cab-booking-frontend)
 
 ---
