@@ -1,0 +1,232 @@
+/* :root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+} */
+
+
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --electric-yellow: #FFDD00;
+    --jet-black: #000000;
+    --paper-white: #FFFFFF;
+    --slate-dark: #121212;
+    --surface-elevated: #181818;
+    --border-subtle: #262626;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #000000;
+    color: #FFFFFF;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Real taxi electric-yellow text highlight */
+  ::selection {
+    background-color: #FFDD00;
+    color: #000000;
+  }
+
+  /* Polished, non-intrusive human scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2a2a;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #FFDD00;
+  }
+}
+
+/* Authentic Human Mobility & Taxi Livery Patterns */
+
+/* Classic Taxi Checker Ribbon Accent */
+.taxi-checker-strip {
+  background-image: linear-gradient(45deg, #000000 25%, transparent 25%),
+                    linear-gradient(-45deg, #000000 25%, transparent 25%),
+                    linear-gradient(45deg, transparent 75%, #000000 75%),
+                    linear-gradient(-45deg, transparent 75%, #000000 75%);
+  background-size: 12px 12px;
+  background-position: 0 0, 0 6px, 6px -6px, -6px 0px;
+  background-color: #FFDD00;
+}
+
+/* Tactile Physical Button Styling - Industrial hardware feel, not AI pills */
+.btn-electric-punch {
+  background-color: #FFDD00;
+  color: #000000;
+  font-weight: 800;
+  border: 1px solid #FFDD00;
+  box-shadow: 3px 3px 0px #000000;
+  transition: all 0.12s ease-in-out;
+}
+.btn-electric-punch:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #000000;
+}
+.btn-electric-punch:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #000000;
+}
+
+.btn-black-punch {
+  background-color: #000000;
+  color: #FFFFFF;
+  border: 1px solid #333333;
+  transition: all 0.12s ease-in-out;
+}
+.btn-black-punch:hover {
+  border-color: #FFDD00;
+  color: #FFDD00;
+}
+.btn-black-punch:active {
+  transform: scale(0.99);
+}
+
+/* Route Tracking Dashed Animation */
+@keyframes routePulse {
+  0% {
+    stroke-dashoffset: 40;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.route-dash-live {
+  stroke-dasharray: 6 6;
+  animation: routePulse 2s linear infinite;
+}
+
+/* Live Dispatch Infinite Marquee */
+@keyframes tickerMove {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.live-dispatch-ticker {
+  display: flex;
+  width: max-content;
+  animation: tickerMove 28s linear infinite;
+}
+.live-dispatch-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* Transit Ticket Stub Perforation Edge */
+.ticket-perforated {
+  position: relative;
+  background-color: #121212;
+  border: 1px solid #262626;
+}
+.ticket-perforated::before,
+.ticket-perforated::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: #000000;
+  transform: translateY(-50%);
+  border: 1px solid #262626;
+  z-index: 2;
+}
+.ticket-perforated::before {
+  left: -8px;
+}
+.ticket-perforated::after {
+  right: -8px;
+}
+
+/* High-contrast form input styling */
+.transit-input {
+  background-color: #141414;
+  border: 1px solid #2a2a2a;
+  color: #FFFFFF;
+  transition: all 0.15s ease-in-out;
+}
+.transit-input:focus {
+  outline: none;
+  border-color: #FFDD00;
+  background-color: #1a1a1a;
+  box-shadow: 0 0 0 1px #FFDD00;
+}
