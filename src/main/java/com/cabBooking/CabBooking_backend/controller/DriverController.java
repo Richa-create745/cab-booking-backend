@@ -1,6 +1,5 @@
 package com.cabBooking.CabBooking_backend.controller;
 
-
 import com.cabBooking.CabBooking_backend.entity.Driver;
 import com.cabBooking.CabBooking_backend.entity.Ride;
 import com.cabBooking.CabBooking_backend.service.DriverService;
@@ -51,5 +50,11 @@ public class DriverController {
         List<Ride> rides = driverService.getDriverRides(driverId);
         return ResponseEntity.ok(rides);
     }
-}
 
+    // 6. Permanently delete driver account
+    @DeleteMapping("/{driverId}")
+    public ResponseEntity<Void> deleteDriver(@PathVariable Long driverId) {
+        driverService.deleteDriver(driverId);
+        return ResponseEntity.noContent().build();
+    }
+}

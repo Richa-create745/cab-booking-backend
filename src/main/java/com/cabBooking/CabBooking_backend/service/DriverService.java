@@ -5,6 +5,9 @@ import com.cabBooking.CabBooking_backend.entity.Ride;
 import com.cabBooking.CabBooking_backend.repository.DriverRepository;
 import com.cabBooking.CabBooking_backend.repository.RideRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -43,6 +46,7 @@ public class DriverService {
         }
 
         Driver driver = getDriverById(driverId);
+        verifyOwnershipOrAdmin(driver);
 
         if (updatedDetails.getName() != null && !updatedDetails.getName().trim().isEmpty()) {
             driver.setName(updatedDetails.getName().trim());
@@ -66,6 +70,7 @@ public class DriverService {
     @Transactional
     public Driver toggleAvailability(Long driverId) {
         Driver driver = getDriverById(driverId);
+        verifyOwnershipOrAdmin(driver);
         driver.setAvailable(!driver.isAvailable());
         return driverRepository.save(driver);
     }
@@ -76,6 +81,38 @@ public class DriverService {
 
     public List<Ride> getDriverRides(Long driverId) {
         Driver driver = getDriverById(driverId);
+        verifyOwnershipOrAdmin(driver);
         return rideRepository.findByDriver(driver);
+    }
+
+    // Permanently delete driver account & unlink past rides (preserves rider receipts)
+    @Transactional
+    public void deleteDriver(Long driverId) {
+        Driver driver = getDriverById(driverId);
+        verifyOwnershipOrAdmin(driver);
+
+        List<Ride> rides = rideRepository.findByDriver(driver);
+        for (Ride ride : rides) {
+            if ("ACCEPTED".equalsIgnoreCase(ride.getStatus()) || "ONGOING".equalsIgnoreCase(ride.getStatus())) {
+                throw new RuntimeException("Cannot delete driver account while you have an active ride. Complete or cancel it first.");
+            }
+        }
+
+        rides.forEach(ride -> ride.setDriver(null));
+        rideRepository.saveAll(rides);
+        rideRepository.flush();
+        driverRepository.delete(driver);
+    }
+
+    private void verifyOwnershipOrAdmin(Driver targetDriver) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || !auth.isAuthenticated() || "anonymousUser".equals(auth.getPrincipal())) {
+            return;
+        }
+        boolean isAdmin = auth.getAuthorities().stream()
+                .anyMatch(a -> "ROLE_ADMIN".equals(a.getAuthority()));
+        if (!isAdmin && !targetDriver.getEmail().equalsIgnoreCase(auth.getName())) {
+            throw new AccessDeniedException("You do not have permission to access this driver's data.");
+        }
     }
 }

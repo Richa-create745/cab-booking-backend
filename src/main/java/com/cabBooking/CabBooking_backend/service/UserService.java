@@ -1,7 +1,9 @@
 package com.cabBooking.CabBooking_backend.service;
 
+import com.cabBooking.CabBooking_backend.entity.Driver;
 import com.cabBooking.CabBooking_backend.entity.Ride;
 import com.cabBooking.CabBooking_backend.entity.User;
+import com.cabBooking.CabBooking_backend.repository.DriverRepository;
 import com.cabBooking.CabBooking_backend.repository.RideRepository;
 import com.cabBooking.CabBooking_backend.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,6 +26,9 @@ public class UserService {
 
     @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    private DriverRepository driverRepository;
 
     @Autowired
     private RideRepository rideRepository;
@@ -94,6 +99,28 @@ public class UserService {
                         Ride::getCreatedAt,
                         Comparator.nullsFirst(Comparator.naturalOrder())
                 ));
+    }
+
+    // 6. Permanently delete rider account & associated rides/payments/reviews
+    @Transactional
+    public void deleteUser(Long userId) {
+        User user = getUserById(userId);
+        List<Ride> rides = rideRepository.findByRider(user);
+
+        for (Ride ride : rides) {
+            if ("ONGOING".equalsIgnoreCase(ride.getStatus())) {
+                throw new RuntimeException("Cannot delete account while a ride is ongoing. Complete it first.");
+            }
+            if ("ACCEPTED".equalsIgnoreCase(ride.getStatus()) && ride.getDriver() != null) {
+                Driver driver = ride.getDriver();
+                driver.setAvailable(true);
+                driverRepository.save(driver);
+            }
+        }
+
+        rideRepository.deleteAll(rides);
+        rideRepository.flush();
+        userRepository.delete(user);
     }
 
     // Prevent a logged-in user from reading or editing someone else's account

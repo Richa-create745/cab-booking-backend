@@ -13,10 +13,8 @@ import java.util.List;
 @RequestMapping("/api/users")
 public class UserController {
 
-
     @Autowired
     private UserService userService;
-
 
     // 1. Get user profile by ID
     @GetMapping("/{userId}")
@@ -47,4 +45,10 @@ public class UserController {
                 .orElse(ResponseEntity.noContent().build());
     }
 
+    // 5. Permanently delete rider account
+    @DeleteMapping("/{userId}")
+    public ResponseEntity<Void> deleteUser(@PathVariable Long userId) {
+        userService.deleteUser(userId);
+        return ResponseEntity.noContent().build();
+    }
 }
