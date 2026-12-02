@@ -34,6 +34,8 @@ public class AuthService {
 
     @Autowired
     private JWTTokenProvider tokenProvider;
+    @Autowired
+    private EmailValidationService emailValidationService;
 
     public User registerUser(User user) {
         if (user.getEmail() == null || user.getEmail().trim().isEmpty()) {
@@ -43,7 +45,8 @@ public class AuthService {
             throw new RuntimeException("Password is required for registration!");
         }
 
-        String email = user.getEmail().trim().toLowerCase();
+//        String email = user.getEmail().trim().toLowerCase();
+        String email = emailValidationService.validateEmailOrThrow(user.getEmail());
         user.setEmail(email);
 
         if (userRepository.findByEmail(email).isPresent()) {
@@ -72,7 +75,8 @@ public class AuthService {
             throw new RuntimeException("Password is required for driver registration!");
         }
 
-        String email = driver.getEmail().trim().toLowerCase();
+//        String email = driver.getEmail().trim().toLowerCase();
+        String email = emailValidationService.validateEmailOrThrow(driver.getEmail());
         driver.setEmail(email);
 
         if (driverRepository.findByEmail(email).isPresent()) {
@@ -104,7 +108,8 @@ public class AuthService {
             throw new RuntimeException("Admin role cannot be assigned during public registration.");
         }
 
-        String email = request.getEmail().trim().toLowerCase();
+//        String email = request.getEmail().trim().toLowerCase();
+        String email = emailValidationService.validateEmailOrThrow(request.getEmail());
         String name = request.getName().trim();
         String phone = request.getPhoneNumber().trim();
 
